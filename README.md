@@ -4,9 +4,13 @@
 
 **A custom home screen for the NVIDIA SHIELD, with a homelab dashboard and a phone remote built in.**
 
-[![Watch the demo](docs/banner.jpg)](docs/demo.mp4)
+</div>
 
-▶️ **[Watch the 76-second demo](docs/demo.mp4)**
+https://github.com/user-attachments/assets/7b12ebb7-56ba-4a6c-ac88-0b9450b823c2
+
+<div align="center">
+
+![Korodi Home on a TV](docs/banner.jpg)
 
 </div>
 
