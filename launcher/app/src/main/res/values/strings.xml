@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Korodi Home</string>
+    <string name="webview_missing">Android System WebView is unavailable or disabled.\n\nRe-enable it over ADB:\nadb shell pm enable com.google.android.webview\n\nOr switch Home back to your previous launcher:\nadb shell cmd package set-home-activity com.leanbitlab.ltvL/.MainActivity</string>
+    <string name="dev_url_set">Dev UI: %1$s</string>
+    <string name="dev_url_cleared">Dev UI cleared, using bundled UI</string>
+    <string name="dev_url_invalid">Ignored invalid dev URL</string>
+    <string name="dev_url_unreachable">Dev UI unreachable, falling back to bundled UI</string>
+</resources>

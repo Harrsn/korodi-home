@@ -1,0 +1,24 @@
+# Android / Gradle
+launcher/.gradle/
+launcher/.kotlin/
+launcher/build/
+launcher/app/build/
+launcher/local.properties
+launcher/keystore.properties
+launcher/keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+.idea/
+*.iml
+.DS_Store
+
+# API
+api/.env
+api/releases/*
+!api/releases/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc

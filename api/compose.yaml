@@ -1,0 +1,37 @@
+services:
+  korodi-home-api:
+    build: .
+    image: korodi-home-api:0.6.0
+    container_name: korodi-home-api
+    restart: unless-stopped
+    env_file: .env
+    # Bound to loopback only: `tailscale serve` on the host is the only way in.
+    ports:
+      - "127.0.0.1:8787:8787"
+    # Lets PLEX_URL=http://host.docker.internal:32400 reach Plex whether it runs
+    # with network_mode: host or publishes 32400 on the host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # The host's CIFS mount of the NAS share, read-only. rslave lets a remount by nas-watchdog
+    # show up inside the container without a restart.
+    volumes:
+      - type: bind
+        source: /mnt/nas
+        target: /nas
+        read_only: true
+        bind:
+          propagation: rslave
+      # Launcher APKs published with scripts/publish-launcher.sh
+      - ./releases:/releases:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

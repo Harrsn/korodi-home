@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#10141C">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Remote">
+<meta name="referrer" content="no-referrer">
+<title>Korodi Remote</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="stylesheet" href="/remote.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pp" viewBox="0 0 24 24"><path d="M4 5l9 7-9 7z" fill="currentColor" stroke="none"/><path d="M16 5v14M20 5v14"/></symbol>
+    <symbol id="i-ff" viewBox="0 0 24 24"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-rew" viewBox="0 0 24 24"><path d="M21 6l-8 6 8 6zM12 6l-8 6 8 6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 15h10"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 14v3"/></symbol>
+    <symbol id="i-dpad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-input" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M10 9l3 2-3 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M12 14h.01M12 17h.01"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="title" id="device">Korodi Remote</div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div>
+    </div>
+    <button class="icon-btn" id="kbd-btn" aria-label="Keyboard"><svg><use href="#i-kbd"/></svg></button>
+  </header>
+
+  <!-- Pairing -->
+  <section class="pair" id="pair" hidden>
+    <div class="pair-card">
+      <svg class="pair-ico"><use href="#i-remote"/></svg>
+      <h1>Pair with your TV</h1>
+      <p>On the TV, open the quick panel (Menu button) and look under <b>Phone remote</b> for the 6-digit code.</p>
+      <form id="pair-form" autocomplete="off">
+        <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" aria-label="Pairing code" autocomplete="one-time-code">
+        <button class="btn primary" type="submit" id="pair-go">Pair</button>
+      </form>
+      <p class="err" id="pair-err" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main" id="main" hidden>
+    <div class="banner" id="banner" hidden></div>
+    <!-- Remote tab -->
+    <section class="tab" id="tab-remote">
+      <div class="np" id="np" hidden>
+        <div class="np-art" id="np-art"></div>
+        <div class="np-body">
+          <div class="np-state" id="np-state"></div>
+          <div class="np-title" id="np-title"></div>
+          <div class="np-sub" id="np-sub"></div>
+          <div class="np-bar"><span id="np-fill"></span></div>
+          <div class="np-times"><span id="np-pos"></span><span id="np-dur"></span></div>
+        </div>
+      </div>
+      <div class="mode">
+        <button class="seg on" data-mode="dpad"><svg><use href="#i-dpad"/></svg>D-pad</button>
+        <button class="seg" data-mode="pad"><svg><use href="#i-pad"/></svg>Swipe</button>
+      </div>
+
+      <div class="dpad" id="dpad">
+        <button class="dir up" data-key="up" aria-label="Up"><svg><use href="#i-up"/></svg></button>
+        <button class="dir left" data-key="left" aria-label="Left"><svg><use href="#i-left"/></svg></button>
+        <button class="ok" data-key="ok" aria-label="OK">OK</button>
+        <button class="dir right" data-key="right" aria-label="Right"><svg><use href="#i-right"/></svg></button>
+        <button class="dir down" data-key="down" aria-label="Down"><svg><use href="#i-down"/></svg></button>
+      </div>
+
+      <div class="pad" id="pad" hidden>
+        <div class="pad-hint">Swipe to move · tap for OK · hold to long-press</div>
+        <div class="pad-flash" id="pad-flash"></div>
+      </div>
+
+      <div class="row3">
+        <button class="key" data-key="back"><svg><use href="#i-back"/></svg><span>Back</span></button>
+        <button class="key" data-key="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="key" data-key="menu"><svg><use href="#i-menu"/></svg><span>Menu</span></button>
+      </div>
+      <div class="row3 media">
+        <button class="key" data-key="rew" data-hold aria-label="Rewind"><svg><use href="#i-rew"/></svg></button>
+        <button class="key big" data-key="playpause" aria-label="Play or pause"><svg><use href="#i-pp"/></svg></button>
+        <button class="key" data-key="ff" data-hold aria-label="Fast forward"><svg><use href="#i-ff"/></svg></button>
+      </div>
+    </section>
+
+    <!-- Apps tab -->
+    <section class="tab" id="tab-apps" hidden>
+      <div class="apps" id="apps"><div class="empty">Loading apps…</div></div>
+    </section>
+
+    <!-- TV tab -->
+    <section class="tab" id="tab-tv" hidden>
+      <div class="card">
+        <div class="card-label">TV</div>
+        <div class="tv-actions">
+          <button class="btn" data-action="tv_off"><svg><use href="#i-power"/></svg>TV off</button>
+          <button class="btn" data-action="input_shield"><svg><use href="#i-input"/></svg>Switch to Shield</button>
+        </div>
+        <p class="note" id="tv-note"></p>
+      </div>
+      <div class="card">
+        <div class="card-label"><svg><use href="#i-send"/></svg>Send to TV</div>
+        <form id="send-form" class="inline-form" autocomplete="off">
+          <input id="send-url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste a YouTube or web link" aria-label="Link to open on the TV">
+          <button class="icon-btn accent" type="submit" aria-label="Open on TV"><svg><use href="#i-send"/></svg></button>
+        </form>
+        <p class="note">YouTube links open in SmartTube; other links open in the app that handles them.</p>
+        <button class="btn ghost wide" id="shortcut-btn">Add “Send to TV” to the iPhone share sheet</button>
+        <div class="shortcut-help" id="shortcut-help" hidden>
+          <ol>
+            <li>Open <b>Shortcuts</b> → <b>+</b>. Name it <b>Send to TV</b>.</li>
+            <li>Tap <b>ⓘ</b> → turn on <b>Show in Share Sheet</b>.</li>
+            <li>Set it to receive <b>URLs</b> and <b>Safari web pages</b>.</li>
+            <li>Add the action <b>Get Contents of URL</b> and set:
+              <ul>
+                <li>URL: the address below</li>
+                <li>Method: <b>POST</b></li>
+                <li>Headers: <b>Authorization</b> = the value below</li>
+                <li>Request Body: <b>JSON</b>, key <b>url</b> (Text) = <b>Shortcut Input</b></li>
+              </ul>
+            </li>
+            <li>Optional: add <b>Show Notification</b> so you see “opened in SmartTube”.</li>
+          </ol>
+          <label class="copy-label">URL</label>
+          <div class="copy-row"><input id="sc-url" readonly><button class="btn" data-copy="sc-url">Copy</button></div>
+          <label class="copy-label">Authorization</label>
+          <div class="copy-row"><input id="sc-auth" readonly><button class="btn" data-copy="sc-auth">Copy</button></div>
+          <p class="note">Keep the Authorization value private: it controls your TV. “Sign out all phones” on the TV changes it.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label"><svg><use href="#i-moon"/></svg>Sleep timer</div>
+        <div class="chips" id="timers">
+          <button class="chip" data-min="0">Off</button>
+          <button class="chip" data-min="15">15</button>
+          <button class="chip" data-min="30">30</button>
+          <button class="chip" data-min="60">60</button>
+          <button class="chip" data-min="90">90</button>
+        </div>
+        <p class="note" id="timer-text">Pauses playback, then turns the TV off.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Connection</div>
+        <p class="note" id="conn-note"></p>
+        <button class="btn ghost" id="unpair">Unpair this phone</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button class="tabbtn on" data-tab="remote"><svg><use href="#i-remote"/></svg><span>Remote</span></button>
+    <button class="tabbtn" data-tab="apps"><svg><use href="#i-grid"/></svg><span>Apps</span></button>
+    <button class="tabbtn" data-tab="tv"><svg><use href="#i-tv"/></svg><span>TV</span></button>
+  </nav>
+
+  <!-- Keyboard sheet -->
+  <div class="sheet" id="kbd" hidden>
+    <div class="sheet-head">
+      <span>Type on the TV</span>
+      <button class="icon-btn" id="kbd-close" aria-label="Close keyboard"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form id="kbd-form" autocomplete="off">
+      <input id="kbd-input" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Letters appear on the TV as you type">
+      <button class="icon-btn accent" type="submit" aria-label="Enter"><svg><use href="#i-send"/></svg></button>
+    </form>
+    <p class="note">Select a text box on the TV first. Backspace works too.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="/remote.js"></script>
+</body>
+</html>
